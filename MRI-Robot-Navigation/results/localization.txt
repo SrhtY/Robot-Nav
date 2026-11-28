@@ -1,0 +1,5 @@
+Case-1-ideal_home.csv counts [1, 3, 2] geometry best/runner-up [0.619 0.619] pose RMS [ 1.685 46.659 64.126 46.805] errors [1.791 1.78  1.463]
+Case-2-rx30.csv counts [1, 2, 3] geometry best/runner-up [1.213 1.213] pose RMS [45.909  2.639 44.873  8.662] errors [2.166 1.663 3.666]
+Case-3-rx30_ry30.csv counts [3, 2, 3] geometry best/runner-up [1.396 1.396] pose RMS [62.529 43.186  1.681 39.715] errors [2.154 1.677 1.013]
+Case-4-rx30_rz15.csv counts [2, 2, 3] geometry best/runner-up [0.48 0.48] pose RMS [46.154  7.272 41.33   2.641] errors [2.046 1.497 3.806]
+Author: Serhat Yaylacam

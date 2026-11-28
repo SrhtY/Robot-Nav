@@ -1,0 +1,6 @@
+numpy
+scipy
+matplotlib
+Pillow
+
+# Author: Serhat Yaylacam

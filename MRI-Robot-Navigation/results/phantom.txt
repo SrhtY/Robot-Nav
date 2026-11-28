@@ -1,0 +1,5 @@
+Home joints [0 0 0] tip [ 0. -0.  0.]
+T1 joints [  4.0098 -11.3099  72.111 ] tip [-10. -50.  55.]
+T2 joints [-5.8276  9.4623 86.0233] tip [ 10. -60.  55.]
+T3 joints [-15.9017  10.3048  79.0569] tip [ 10. -55.  40.]
+Author: Serhat Yaylacam
