@@ -1,6 +1,6 @@
 # MRI Robot Navigation
 
-A Python simulation of MRI-guided prostate phantom targeting for CISC/CMPE 330 at Queen’s University. The project estimates robot pose from MRI markers, computes needle trajectories, and measures how localization error affects targeting.
+This is a Python simulation of MRI-guided prostate phantom targeting for third assignment of CISC 330 at Queen’s University. The project estimates robot pose from MRI markers, computes needle trajectories, and measures how localization error affects targeting.
 
 ![Home configuration and three simulated needle placements](results/configurations.png)
 
