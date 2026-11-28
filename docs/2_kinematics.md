@@ -45,4 +45,10 @@ Use the shared reference joints (s, θ, L) = (0, 0°, 52√2 mm). Its tip is at 
 
 For the rotated points, 20²+48² = 52², so sin |θ| = 5/13 and cos θ = 12/13. In the combined case the negative x selects the negative roll and 62−52 gives the 10 mm translation.
 
-Author: Serhat Yaylacam
+## Numerical checks
+
+The inverse function returns the tabulated joints for all three targets, and the forward function returns all three targets from those joints. Both agree within 1e-12 and forward(inverse(target)) reproduces each target exactly.
+
+To check the workspace limits, sample the prostate sphere on shells of radius 0, 10, 20 and 30 mm, with 31 polar and 60 azimuthal directions each, for 7,440 targets. Every inverse solution lies within the joint limits above. The largest round-trip error, |forward(inverse(target)) − target|, is 2.0 × 10⁻¹⁴ mm.
+
+Authors: Serhat Yaylacam, Elisa Goncalves

@@ -31,4 +31,4 @@ if __name__ == "__main__":
     except subprocess.CalledProcessError as error:
         sys.exit(error.returncode)
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves

@@ -26,4 +26,4 @@ def mri_to_robot(mri_markers):
     transform[:3, 3] = robot_center - rotation @ mri_center
     return transform
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves

@@ -13,5 +13,9 @@ $$
 
 At d = 3 mm the two surfaces touch internally. At d = 3.1 mm the farthest lesion point lies 0.1 mm beyond the ablation boundary.
 
+![Ablation and lesion spheres in the plane through the tip and target](../results/coverage.png)
+
+The left panel shows the limiting case. The right panel shows a 4 mm error, where a crescent of the lesion (shaded red) lies outside the ablation zone.
+
 For Stage 6, compute each trial’s targeting error as the Euclidean norm of the 3D displacement between the simulated tip and the intended target, expressed in the same frame. Count the trial as fully covered when this norm is at most 3.0 mm.
-Author: Serhat Yaylacam
+Authors: Serhat Yaylacam, Elisa Goncalves

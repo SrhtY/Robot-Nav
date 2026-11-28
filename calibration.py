@@ -47,4 +47,4 @@ def calibrate(depth, markers):
     coefficient = np.dot(squared_depth, lateral) / np.dot(squared_depth, squared_depth)
     return axis, lateral, coefficient
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves

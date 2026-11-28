@@ -67,4 +67,4 @@ All coordinates and errors below are in mm.
 
 The full numeric comparison is in marker_errors.csv.
 
-Author: Serhat Yaylacam
+Authors: Serhat Yaylacam, Elisa Goncalves

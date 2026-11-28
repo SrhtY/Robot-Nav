@@ -1,3 +1,3 @@
 """Let pytest import the project modules from the repository root."""
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves

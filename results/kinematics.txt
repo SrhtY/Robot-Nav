@@ -3,4 +3,4 @@ Rotation only: PASS, round-trip error 0 mm
 Combined: PASS, round-trip error 0 mm
 {'translation_mm': (-42.42640687119285, 42.42640687119285), 'roll_deg': (-33.055731150854, 33.055731150854), 'insertion_mm': (35.35533905932738, 120.20815280171308)}
 7440 sampled configurations: largest round-trip error 2.04e-14 mm
-Author: Serhat Yaylacam
+Authors: Serhat Yaylacam, Elisa Goncalves

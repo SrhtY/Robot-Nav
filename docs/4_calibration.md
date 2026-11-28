@@ -36,8 +36,8 @@ Both transverse vectors are perpendicular to u, so the prescribed sideways displ
 | Quadratic coefficient | 0.001 /mm | 0.0010000000 /mm |
 | Lateral deflection at 50 mm | 2.5 mm | 2.50000000 mm |
 
-The largest absolute error across the 196 observations was 3.2 × 10⁻¹⁴ mm. The figure overlays all sweeps, which coincide after registration. A second simulation using 37° and 0.0007 /mm verified that the estimator responds to changes in both unknowns. The estimator assumes repeatable spin phase, measurable bending and a fixed bending direction at each spin phase. These tests quantify numerical recovery for the ideal simulation.
+The largest absolute error across the 196 observations was 5 × 10⁻¹⁴ mm, which is floating-point rounding. The figure overlays all sweeps, which coincide after registration. A second simulation using 37° and 0.0007 /mm verified that the estimator responds to changes in both unknowns. The estimator assumes repeatable spin phase, measurable bending and a fixed bending direction at each spin phase. These tests quantify numerical recovery for the ideal simulation.
 
 ![Recovered deflection and prescribed curve](../results/deflection.png)
 
-Author: Serhat Yaylacam
+Authors: Serhat Yaylacam, Elisa Goncalves

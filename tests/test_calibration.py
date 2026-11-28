@@ -26,4 +26,4 @@ if __name__ == "__main__":
     test_recovers_prescribed_needle()
     test_responds_to_other_needles()
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves

@@ -44,4 +44,4 @@ The best and worst locations differ by a factor of 1.6 in tolerable σ. Targets 
 
 The four supplied scans show per-axis marker offsets of up to 1.7 mm, well above 0.44 mm, yet three of the four registered poses stay within 3 mm. Their offsets are largely common to all markers, a correlated error this independent Gaussian model does not describe. A common shift translates every target equally and is not amplified by the lever arm. In Case 3 the offsets differ between markers and the worst target misses by 3.81 mm, as Stage 5 reports. The independent model is therefore conservative for a common bias, but it is the right model for the marker-to-marker scatter that tilts the pose.
 
-Author: Serhat Yaylacam
+Authors: Serhat Yaylacam, Elisa Goncalves

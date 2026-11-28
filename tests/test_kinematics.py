@@ -45,4 +45,4 @@ def test_kinematics():
 if __name__ == "__main__":
     test_kinematics()
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves
