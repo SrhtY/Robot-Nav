@@ -58,6 +58,7 @@ def main():
             ax.set(xlabel="MRI z (mm)",ylabel="MRI x (mm)",zlabel="MRI y (mm)",
                    xlim=(-130,95),ylim=(-40,40),zlim=(-90,30),title=name)
             ax.set_box_aspect((225,80,120))
+            ax.set_yticks([-30,0,30])
             ax.view_init(elev=15,azim=-72)
             print(name, "joints", np.round(joints,4), "tip",np.round(tip,4))
     fig.suptitle("Phantom targeting | shaft, fixed markers, prostate and lesion centres")

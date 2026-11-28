@@ -9,7 +9,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--interactive", action="store_true", help="Start the guided demo (default)")
     mode.add_argument("--batch", action="store_true", help="Run calculations without prompts or windows")
-    parser.add_argument("--stage", choices=("all", "registration", "kinematics", "coverage",
+    parser.add_argument("--stage", choices=("all", "frame", "registration", "kinematics", "coverage",
                                            "calibration", "localization", "error_analysis", "phantom"),
                         help="Run the selected stage in batch mode")
     args = parser.parse_args()

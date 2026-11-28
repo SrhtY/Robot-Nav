@@ -17,18 +17,22 @@ The default demo is a seven-stage terminal walkthrough. Press Enter to advance o
 
 To regenerate results without prompts or windows, use `python demo_flow.py --batch`. To regenerate one stage, use a command such as `python demo_flow.py --stage localization`. Run `python demo_flow.py --help` for all stage names.
 
+Run the test suite with `python -m pytest`. It covers registration, kinematics, needle calibration, and marker localization on synthetic profiles and on the four supplied scans.
+
+The report is built from the write-ups in [docs](docs/). After editing them or regenerating results, rebuild it with `python build_report.py`.
+
 ## Explore the implementation
 
 | Task | Implementation | Output or derivation |
 |---|---|---|
-| MRI registration | [registration.py](registration.py) | [Frame and validation cases](docs/1_registration.md) |
+| MRI registration | [registration.py](registration.py) and [frame_figure.py](frame_figure.py) | [Frame and validation cases](docs/1_registration.md) |
 | Robot workspace and kinematics | [kinematics.py](kinematics.py) | [Joint limits](docs/2_kinematics.md) |
 | Lesion coverage | [Geometric derivation](docs/3_coverage.md) | Maximum tip displacement of 3 mm |
 | Needle calibration | [calibration.py](calibration.py) | [Deflection curve](results/deflection.png) |
-| MRI signal localization | [localization.py](localization.py) | [Four scans](reference/) and [peak plots](results/profiles.png) |
+| MRI signal localization | [localization.py](localization.py) | [Four scans](reference/), [profile fits](results/profiles.png) and [separated peaks](results/blended_peaks.png) |
 | Noise propagation | [error_analysis.py](error_analysis.py) | [Targeting error sweep](results/tre_sweep.png) |
 | Phantom targeting | [targeting_demo.py](targeting_demo.py) | [Joint settings and marker predictions](results/predictions.csv) |
 
-The [full assignment report](FINAL_REPORT.pdf) contains all seven derivations and results. Its reproduction sections describe the original staged submission. Use the commands above for this repository layout.
+The [full assignment report](FINAL_REPORT.pdf) contains all seven derivations and results.
 
 Author: Serhat Yaylacam

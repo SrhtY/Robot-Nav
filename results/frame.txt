@@ -1,0 +1,6 @@
+Fixed markers in the robot frame (mm):
+M1: (0.0, -60.0, -100.0)
+M2: (0.0, 0.0, -100.0)
+M3: (0.0, -10.0, -20.0)
+Intermarker distances (mm): {'M1M2': 60.0, 'M1M3': 94.34, 'M2M3': 80.623}
+Author: Serhat Yaylacam

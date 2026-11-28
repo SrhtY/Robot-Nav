@@ -36,6 +36,7 @@ def main(stage="all"):
     folder = ROOT / "results"
     folder.mkdir(exist_ok=True)
     scripts = [
+        ("frame", "frame_figure.py"),
         ("registration", "tests/test_registration.py"),
         ("kinematics", "tests/test_kinematics.py"),
         ("calibration", "calibration_demo.py"),

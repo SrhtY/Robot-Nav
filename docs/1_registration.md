@@ -1,6 +1,6 @@
 # Stage 1 | MRI-to-robot registration
 
-![Robot axes, centre and marker positions from page 2 of the assignment](../results/frame.png)
+![Robot axes, centre, fixed markers, needle and target sphere drawn to scale](../results/frame.png)
 
 The robot origin is Ctr. Positive z follows the shaft toward its distal end. Positive y points toward the top of the diagram. The right-handed frame satisfies x = y × z. The home needle points toward negative y and positive z in the yz plane. The scanner has its own fixed right-handed frame. At ideal home its axes and origin coincide with the robot frame. Positive active rotations follow the right-hand rule. Distances are in mm.
 
