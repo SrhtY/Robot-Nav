@@ -1,5 +1,9 @@
-Case-1-ideal_home.csv counts [1, 3, 2] geometry best/runner-up [0.619 0.619] pose RMS [ 1.685 46.659 64.126 46.805] errors [1.791 1.78  1.463]
-Case-2-rx30.csv counts [1, 2, 3] geometry best/runner-up [1.213 1.213] pose RMS [45.909  2.639 44.873  8.662] errors [2.166 1.663 3.666]
-Case-3-rx30_ry30.csv counts [3, 2, 3] geometry best/runner-up [1.396 1.396] pose RMS [62.529 43.186  1.681 39.715] errors [2.154 1.677 1.013]
-Case-4-rx30_rz15.csv counts [2, 2, 3] geometry best/runner-up [0.48 0.48] pose RMS [46.154  7.272 41.33   2.641] errors [2.046 1.497 3.806]
+Case-1-ideal_home.csv counts [1, 3, 2] geometry best/runner-up [0.619 0.619] separated none pose RMS [ 1.634 46.528 64.002 46.673] errors [1.758 1.756 1.357]
+    registered pose: rotation error 0.03 deg, targeting error 1.58 mm at prostate centre, 1.59 mm worst over prostate
+Case-2-rx30.csv counts [1, 2, 3] geometry best/runner-up [1.213 1.213] separated ['Y:M1+M3'] pose RMS [45.967  1.722 44.812  8.406] errors [2.146 1.516 1.412]
+    registered pose: rotation error 0.03 deg, targeting error 1.61 mm at prostate centre, 1.62 mm worst over prostate
+Case-3-rx30_ry30.csv counts [3, 2, 3] geometry best/runner-up [1.396 1.396] separated ['Y:M1+M3'] pose RMS [62.495 43.169  1.686 39.695] errors [2.203 1.666 0.951]
+    registered pose: rotation error 1.34 deg, targeting error 3.13 mm at prostate centre, 3.81 mm worst over prostate
+Case-4-rx30_rz15.csv counts [2, 2, 3] geometry best/runner-up [0.48 0.48] separated ['X:M1+M3', 'Y:M1+M3'] pose RMS [46.04   7.029 41.195  1.584] errors [2.271 1.378 0.686]
+    registered pose: rotation error 0.64 deg, targeting error 1.07 mm at prostate centre, 1.41 mm worst over prostate
 Author: Serhat Yaylacam
