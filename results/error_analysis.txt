@@ -1,11 +1,11 @@
 Targets [best, worst] mm:
- [[ 1.69767246e-06 -3.94598266e+01  2.93386865e+01]
- [-4.39433334e-06 -7.47882685e+01  7.75482689e+01]] 
-Linear q95 per unit sigma: [4.263911630252627, 6.7434046148736195]
+ [[-1.53584713e-06 -3.94598220e+01  2.93386893e+01]
+ [ 2.10059018e-06 -7.47882617e+01  7.75482748e+01]] 
+Linear q95 per unit sigma: [4.263911630247647, 6.743404614875275]
 best crossing: sigma=0.70886 mm
 worst crossing: sigma=0.44613 mm
-Independent sigma=0.440: q95 [1.88529569 2.97227688], coverage [0.99911667 0.95278333], worst q95 95% interval [2.95234087 2.98884328]
-Independent sigma=0.446: q95 [1.91109466 3.01272951], coverage [0.999      0.94893333], worst q95 95% interval [2.9922368  3.02950303]
-Independent sigma=0.500: q95 [2.14256588 3.37722781], coverage [0.99608333 0.91053333], worst q95 95% interval [3.35459087 3.39690259]
-Independent sigma=0.550: q95 [2.35701124 3.71308899], coverage [0.99076667 0.86813333], worst q95 95% interval [3.68953534 3.73656004]
-Author: Serhat Yaylacam
+Independent sigma=0.440: q95 [1.88529569 2.97227689], coverage [0.99911667 0.95278333], worst q95 95% interval [2.95234094 2.98884333]
+Independent sigma=0.446: q95 [1.91109464 3.01272952], coverage [0.999      0.94893333], worst q95 95% interval [2.99223687 3.02950307]
+Independent sigma=0.500: q95 [2.14256588 3.37722781], coverage [0.99608333 0.91053333], worst q95 95% interval [3.35459065 3.39690272]
+Independent sigma=0.550: q95 [2.35701126 3.71308898], coverage [0.99076667 0.86813333], worst q95 95% interval [3.68953529 3.73655989]
+Authors: Serhat Yaylacam, Elisa Goncalves

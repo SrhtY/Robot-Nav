@@ -36,4 +36,6 @@ Translation isolates the offset sign. Rotation isolates the axis and rotation di
 
 The verifier compares all 16 transform entries with hand-calculated matrices, maps every marker back into robot coordinates, and checks an off-plane point at (3,4,5) mm. The off-plane point checks the orientation perpendicular to the marker plane. All checks use absolute tolerance 1e-10 and zero relative tolerance.
 
-Author: Serhat Yaylacam
+All three cases pass. Every transform matches its hand-calculated matrix, and the largest marker residual after mapping back to robot coordinates is 2.0 × 10⁻¹⁴ mm (translation), 1.4 × 10⁻¹⁴ mm (rotation) and 1.4 × 10⁻¹⁴ mm (combined), which is floating-point rounding.
+
+Authors: Serhat Yaylacam, Elisa Goncalves

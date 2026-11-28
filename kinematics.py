@@ -38,4 +38,4 @@ def workspace_limits(center_z=55.0):
                          (CENTER_RADIUS + PROSTATE_RADIUS) / SIN_45),
     }
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves

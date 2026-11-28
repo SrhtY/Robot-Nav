@@ -5,4 +5,4 @@ Pillow
 pytest
 reportlab
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves

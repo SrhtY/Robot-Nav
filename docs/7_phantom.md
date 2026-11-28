@@ -25,4 +25,4 @@ For each fixed marker m, the predicted MRI position is Rz(roll)m + (0,0,s). Inse
 4. In the simulation, the home view contains the retracted tip at Ctr. In all three inserted views the orange tip ring coincides with the corresponding lesion cross. The shaft spans shown are illustrative. Forward kinematics reproduces each target within 1e−10 mm per coordinate and registration recovers each commanded shaft pose. These checks use an ideal straight trajectory. The assignment supplies no post-insertion MRI images for an experimental error measurement.
 
 ![Home and three inserted configurations](../results/configurations.png)
-Author: Serhat Yaylacam
+Authors: Serhat Yaylacam, Elisa Goncalves

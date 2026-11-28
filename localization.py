@@ -174,4 +174,4 @@ def localize(position, profiles):
     fit = refine(np.asarray(position, dtype=float), np.asarray(profiles, dtype=float), labeled)
     return fit.points, centers, scores
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves

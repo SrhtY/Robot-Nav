@@ -27,12 +27,12 @@ The report is built from the write-ups in [docs](docs/). After editing them or r
 |---|---|---|
 | MRI registration | [registration.py](registration.py) and [frame_figure.py](frame_figure.py) | [Frame and validation cases](docs/1_registration.md) |
 | Robot workspace and kinematics | [kinematics.py](kinematics.py) | [Joint limits](docs/2_kinematics.md) |
-| Lesion coverage | [Geometric derivation](docs/3_coverage.md) | Maximum tip displacement of 3 mm |
+| Lesion coverage | [coverage_figure.py](coverage_figure.py) and [geometric derivation](docs/3_coverage.md) | [Maximum tip displacement of 3 mm](results/coverage.png) |
 | Needle calibration | [calibration.py](calibration.py) | [Deflection curve](results/deflection.png) |
 | MRI signal localization | [localization.py](localization.py) | [Four scans](reference/), [profile fits](results/profiles.png) and [separated peaks](results/blended_peaks.png) |
 | Noise propagation | [error_analysis.py](error_analysis.py) | [Targeting error sweep](results/tre_sweep.png) |
 | Phantom targeting | [targeting_demo.py](targeting_demo.py) | [Joint settings and marker predictions](results/predictions.csv) |
 
-The [full assignment report](FINAL_REPORT.pdf) contains all seven derivations and results.
+The [full assignment report](FINAL_REPORT.pdf) contains all seven derivations and results. Its [first page](docs/0_overview.md) maps each assignment section to the stage that answers it.
 
-Author: Serhat Yaylacam
+Authors: Serhat Yaylacam, Elisa Goncalves

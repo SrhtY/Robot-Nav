@@ -70,9 +70,10 @@ def main():
         print("Enter a finite nonnegative distance.")
     print(f"Farthest lesion point: {miss + 3:g} mm from tip. Ablation radius: 6 mm.")
     print("Entire lesion covered." if miss <= 3 else "Lesion extends beyond ablation.")
+    show("coverage.png", "Ablation and lesion spheres at 3 mm and 4 mm targeting error")
 
     ask("\n4. Needle calibration | Press Enter to inspect the recovered curve. ")
-    print((RESULTS / "calibration.txt").read_text().split("Author:")[0].strip())
+    print((RESULTS / "calibration.txt").read_text().split("Authors:")[0].strip())
     show("deflection.png", "Measured needle deflection against insertion depth")
 
     ask("\n5. Marker localization | Press Enter to inspect a scan. ")
@@ -119,4 +120,4 @@ if __name__ == "__main__":
     except (EOFError, KeyboardInterrupt):
         print("\nWalkthrough closed.")
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves

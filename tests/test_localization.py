@@ -56,4 +56,4 @@ if __name__ == "__main__":
     test_keeps_coincident_markers_together()
     test_supplied_scans()
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves

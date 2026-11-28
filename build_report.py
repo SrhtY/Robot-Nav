@@ -1,4 +1,4 @@
-"""Render the seven stage write-ups in docs/ into FINAL_REPORT.pdf."""
+"""Render the overview and the seven stage write-ups in docs/ into FINAL_REPORT.pdf."""
 from pathlib import Path
 import re
 from xml.sax.saxutils import escape
@@ -14,7 +14,7 @@ from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, Simpl
                                 Spacer, Table, TableStyle, XPreformatted)
 
 ROOT = Path(__file__).resolve().parent
-AUTHOR = "Serhat Yaylacam"
+AUTHORS = "Serhat Yaylacam, Elisa Goncalves"
 INK = colors.Color(.137255, .231373, .286275)
 HEADER = colors.Color(.882353, .937255, .937255)
 RULE = colors.Color(.827451, .827451, .827451)
@@ -32,7 +32,6 @@ BODY = ParagraphStyle("body", fontName="DejaVuSans", fontSize=9, leading=13.05,
 SMALL = ParagraphStyle("small", parent=BODY, fontSize=7.2, leading=9.4, spaceAfter=0)
 SMALL_RIGHT = ParagraphStyle("small_right", parent=SMALL, alignment=TA_RIGHT)
 EQUATION = ParagraphStyle("equation", parent=BODY, leftIndent=18, spaceBefore=2, spaceAfter=8)
-RUNNING = ParagraphStyle("running", parent=BODY, fontSize=8, spaceAfter=4)
 HEADINGS = {
     1: ParagraphStyle("h1", parent=BODY, fontName="DejaVuSans-Bold", fontSize=18,
                       leading=26.1, spaceBefore=0, spaceAfter=6, alignment=TA_LEFT),
@@ -49,6 +48,7 @@ def inline(text):
     """Escape XML and convert **bold** and `code` spans."""
     text = escape(text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+    text = re.sub(r"(https?://[^\s<]+)", r'<link href="\1" color="#2f6db5">\1</link>', text)
     return re.sub(r"`(.+?)`", r"\1", text)
 
 
@@ -57,7 +57,9 @@ def table(lines):
     header, rule, body = rows[0], rows[1], rows[2:]
     right = [cell.endswith(":") and not cell.startswith(":") for cell in rule]
     # Size columns by their contents; long headers may wrap onto a second line.
-    shares = [max([len(row[i]) for row in body if i < len(row)] + [min(len(header[i]), 14), 6])
+    # Cap long prose columns so short ones such as file names stay on one line.
+    shares = [min(max([len(row[i]) for row in body if i < len(row)]
+                      + [min(len(header[i]), 14), 6]), 40)
               for i in range(len(header))]
     widths = [WIDTH * share / sum(shares) for share in shares]
     cells = [[Paragraph(inline(cell), SMALL_RIGHT if right[i] else SMALL)
@@ -86,7 +88,9 @@ def figure(target, base):
 
 def flowables(markdown, base):
     """Convert the Markdown subset used in docs/ into ReportLab flowables."""
-    lines = [line for line in markdown.splitlines() if line.strip() != f"Author: {AUTHOR}"]
+    # The credit line ending each write-up is printed once, at the end of the report.
+    lines = [line for line in markdown.splitlines()
+             if not line.strip().startswith(("Author: ", "Authors: "))]
     story, i = [], 0
     while i < len(lines):
         line = lines[i]
@@ -134,31 +138,41 @@ def flowables(markdown, base):
     grouped = []
     for item in story:
         if grouped and isinstance(grouped[-1], Paragraph) and grouped[-1].style.name in ("h2", "h3"):
-            grouped[-1] = KeepTogether([grouped[-1], item])
+            # Nested KeepTogether reports a huge height and always forces a page break.
+            content = item._content if isinstance(item, KeepTogether) else [item]
+            grouped[-1] = KeepTogether([grouped[-1], *content])
         else:
             grouped.append(item)
     return grouped
 
 
+def page_number(canvas, document):
+    canvas.saveState()
+    canvas.setFont("DejaVuSans", 7.5)
+    canvas.setFillColor(INK)
+    canvas.drawCentredString(A4[0] / 2, MARGIN / 2, str(document.page))
+    canvas.restoreState()
+
+
 def main(output=ROOT / "FINAL_REPORT.pdf"):
-    docs = sorted((ROOT / "docs").glob("[1-7]_*.md"))
-    if len(docs) != 7:
-        raise ValueError("Expected the seven stage write-ups in docs/.")
-    story = [Paragraph("CISC/CMPE 330 · MRI-guided robotic focal laser ablation", RUNNING)]
+    docs = sorted((ROOT / "docs").glob("[0-7]_*.md"))
+    if len(docs) != 8:
+        raise ValueError("Expected the overview and seven stage write-ups in docs/.")
+    story = []
     for number, path in enumerate(docs):
         if number:
             story.append(PageBreak())
         story.extend(flowables(path.read_text(encoding="utf-8"), path.parent))
     story.append(Spacer(1, 10))
-    story.append(Paragraph(f"Author: {AUTHOR}", BODY))
+    story.append(Paragraph(f"Authors: {AUTHORS}", BODY))
     document = SimpleDocTemplate(str(output), pagesize=A4, leftMargin=MARGIN,
                                  rightMargin=MARGIN, topMargin=MARGIN, bottomMargin=MARGIN,
-                                 title="MRI-guided robot navigation", author=AUTHOR)
-    document.build(story)
-    print(f"Wrote {output.name} from {len(docs)} stage write-ups.")
+                                 title="MRI-guided robot navigation", author=AUTHORS)
+    document.build(story, onFirstPage=page_number, onLaterPages=page_number)
+    print(f"Wrote {output.name} from {len(docs)} write-ups.")
 
 
 if __name__ == "__main__":
     main()
 
-# Author: Serhat Yaylacam
+# Authors: Serhat Yaylacam, Elisa Goncalves
