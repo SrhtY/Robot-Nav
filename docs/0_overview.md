@@ -2,7 +2,7 @@ CISC/CMPE 330 · Assignment report
 
 # MRI-guided robotic focal laser ablation of prostate cancer
 
-**Authors:** Serhat Yaylacam, Elisa Goncalves
+**Authors:** Serhat Yaylacam, Elisa Goncalves, Akshay Kapal
 
 **Code:** https://github.com/SrhtY/Robot-Nav
 
@@ -23,7 +23,7 @@ This report covers every task in the assignment. Each stage below gives the desi
 
 ## Reproducing the results
 
-With Python 3 installed, run these commands from the repository root. The tests cover registration, kinematics, needle calibration and marker localization. The batch run regenerates every number and figure in results/, and the last command rebuilds this report from docs/.
+With Python 3 installed, run these commands from the repository root. The tests cover registration, kinematics, needle calibration, marker localization and targeting error analysis. The batch run regenerates every number and figure in results/, and the last command rebuilds this report from docs/.
 
     python -m pip install -r requirements.txt
     python -m pytest

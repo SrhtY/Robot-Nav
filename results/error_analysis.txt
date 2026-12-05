@@ -32,3 +32,4 @@ Best target q95: 2.9719 mm
 Worst target q95: 4.6806 mm
 Best target coverage: 95.30%
 Worst target coverage: 72.72%
+Authors: Serhat Yaylacam, Elisa Goncalves, Akshay Kapal

@@ -19,9 +19,9 @@ For each candidate, 2,000 simulated registrations are performed using a referenc
 The search is then refined using a 1 mm grid extending 5 mm in each coordinate direction around each initial target. Only points within the spherical workspace are considered. The same Gaussian noise samples are reused throughout the search to ensure consistent comparisons between locations.
 
 | Location | Initial coordinates (mm) | Refined coordinates (mm) | Simulated σ at the 3 mm crossing |
-|---|---|---|---:|
-| Best | (5, −40, 30) | (0, −37, 31) | 0.6941 mm |
-| Worst | (−5, −70, 80) | (0, −73, 79) | 0.4445 mm |
+| -------- | ------------------------ | ------------------------ | -------------------------------: |
+| Best     | (5, −40, 30)             | (0, −37, 31)             |                        0.6941 mm |
+| Worst    | (−5, −70, 80)            | (0, −73, 79)             |                        0.4445 mm |
 
 Both refined targets lie on the spherical workspace boundary, 30 mm from its centre.
 
@@ -38,7 +38,26 @@ At each noise level, the 95th-percentile TRE and the proportion of trials within
 Independent validation using 20,000 fresh noise samples produces the following results:
 
 | σ (mm per coordinate) | Best q95 (mm) | Worst q95 (mm) | Best coverage | Worst coverage |
-|---:|---:|---:|---:|---:|
-| 0.4000 | 1.7112 | 2.
+| --------------------: | ------------: | -------------: | ------------: | -------------: |
+|                0.4000 |        1.7112 |         2.6941 |        99.98% |         97.36% |
+|                0.4400 |        1.8816 |         2.9642 |        99.92% |         95.27% |
+|                0.4445 |        1.9007 |         2.9944 |        99.91% |         95.04% |
+|                0.6941 |        2.9719 |         4.6806 |        95.30% |         72.72% |
+
+The estimated maximum permissible marker noise is 0.6941 mm per coordinate at the best target and 0.4445 mm per coordinate at the worst target. The worst target determines the estimated workspace-wide tolerance.
+
+At the estimated worst-target threshold, independent validation gives a 95th-percentile TRE of 2.9944 mm and coverage of 95.04%, consistent with the selected statistical criterion. Rounding the noise tolerance down to 0.44 mm gives coverage of 95.27%.
+
+![Targeting error versus marker localization noise](../results/tre_sweep.png)
+
+The figure shows the 95th-percentile targeting error increasing with marker localization noise at both target locations. The worst target reaches the maximum permissible TRE of 3 mm at a lower noise level than the best target.
+
+## Interpretation and limitations
+
+The recommended marker localization tolerance is σ = 0.44 mm per coordinate, corresponding to a 3D RMS marker localization error of approximately 0.76 mm. The unrounded estimated threshold of 0.4445 mm corresponds to approximately 0.77 mm RMS.
+
+The supplied scans in Stage 5 contain coordinate offsets of up to 1.7 mm. Despite these offsets, three of the four registered poses remain within the 3 mm targeting tolerance throughout the workspace. Shared marker offsets primarily produce translation errors, whereas differences between marker offsets can introduce orientation errors that increase with distance from the marker array. Case 3 produces a worst-target error of 3.81 mm.
+
+The simulation assumes independent, zero-mean Gaussian marker noise, a fixed registration geometry and perfect robot positioning. The supplied scans may contain systematic or correlated errors that do not follow this model. The estimated extrema also depend on grid resolution and finite Monte Carlo sampling. Therefore, the calculated tolerance is a statistical estimate rather than a guarantee of successful targeting at every workspace location.
 
 Authors: Serhat Yaylacam, Elisa Goncalves, Akshay Kapal
