@@ -14,7 +14,7 @@ from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, Simpl
                                 Spacer, Table, TableStyle, XPreformatted)
 
 ROOT = Path(__file__).resolve().parent
-AUTHORS = "Serhat Yaylacam, Elisa Goncalves"
+AUTHORS = "Serhat Yaylacam, Elisa Goncalves, Akshay Kapal"
 INK = colors.Color(.137255, .231373, .286275)
 HEADER = colors.Color(.882353, .937255, .937255)
 RULE = colors.Color(.827451, .827451, .827451)

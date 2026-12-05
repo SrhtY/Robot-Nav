@@ -30,4 +30,4 @@ With Python 3 installed, run these commands from the repository root. The tests 
     python demo_flow.py --batch
     python build_report.py
 
-Authors: Serhat Yaylacam, Elisa Goncalves
+Authors: Serhat Yaylacam, Elisa Goncalves, Akshay Kapal
