@@ -18,7 +18,7 @@ This report covers every task in the assignment. Each stage below gives the desi
 | Maximum targeting error | Stage 3 | coverage_figure.py | maxTRE = 3.0 mm |
 | Needle calibration | Stage 4 | calibration.py | 45.00000000° and 0.0010000000 d² mm recovered; 2.50 mm at 50 mm |
 | Marker localization | Stage 5 | localization.py | Correct pose for all four scans; every marker within 2.3 mm |
-| Targeting error simulation | Stage 6 | error_analysis.py | Best (0, −39.46, 29.34) and worst (0, −74.79, 77.55) mm; maxMLE σ = 0.44 mm |
+| Targeting error simulation | Stage 6 | error_analysis.py | Estimated best (0, −37, 31) and worst (0, −73, 79) mm; maxMLE σ = 0.44 mm |
 | Targeting phantom test | Stage 7 | targeting_demo.py | Joint settings, marker predictions and 3D views for T1, T2 and T3 |
 
 ## Reproducing the results
