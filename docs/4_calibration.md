@@ -11,7 +11,7 @@ Begin with coincident MRI and robot frames and the tip at Ctr. At each of the sh
 | 3 | 10 | 20 |
 | 4 | 10 | −20 |
 
-The step is one quarter of the 5 mm spin pitch. Sampling every full turn alone would observe only one bending plane. Multiple shaft settings test whether the estimator removes shaft motion. There are 49 marker acquisitions per sweep.
+The step is one quarter of the 5 mm spin pitch. Sampling every full turn alone would observe only one bending direction. Multiple shaft settings test whether the estimator removes shaft motion. There are 49 marker acquisitions per sweep, giving 196 observations in total.
 
 ## Simulation
 
@@ -19,14 +19,49 @@ Depth d denotes physical insertion along the ideal central trajectory measured f
 
     M4(d) = d u + 0.001 d² (v cos φ + w sin φ).
 
-Both transverse vectors are perpendicular to u, so the prescribed sideways displacement has magnitude 0.001 d² mm. M1 through M3 use the assignment’s fixed shaft coordinates. Transform all four points into MRI coordinates using the commanded shaft roll and translation. The CSV contains the resulting noiseless observations.
+Both transverse vectors are perpendicular to u, so the prescribed sideways displacement has magnitude 0.001 d² mm. M1 through M3 use the assignment's fixed shaft coordinates. Transform all four points into MRI coordinates using the commanded shaft roll and translation. The CSV contains the resulting noiseless observations.
 
 ## Recovery using the observations
 
-1. At each acquisition, register M1 through M3 using Stage 1 and transform M4 back into the moving shaft frame. Subtract the average retracted tip position. The estimator receives only marker observations and insertion depth.
-2. Group tip vectors by spin phase. Within a single group the bending direction repeats. The vectors at different depths lie in a plane spanned by the unknown central axis and that group's lateral direction. Fit each plane through the retracted origin. Its unit normal is the right singular vector of the tip matrix associated with the smallest singular value.
-3. The central axis is perpendicular to every fitted normal. Stack the four unit normals as rows, take the right singular vector with the smallest singular value, and orient it toward the inserted tip. The angle to the shaft is arccos(u_z). This step estimates the axis before fitting any quadratic coefficient.
-4. For each observed tip vector p, compute its perpendicular distance δ = ‖p × u‖. Fit δ = k d² through zero by least squares, giving k = Σ(d² δ)/Σ(d⁴). Compare both the individual distances and the fitted coefficient with ground truth.
+### 1. Registration and needle origin
+
+At each acquisition, register M1 through M3 using Stage 1 and transform M4 back into the moving shaft frame. Subtract the average retracted tip position to express each observed tip relative to the needle origin. The estimator receives only marker observations and insertion depth, with a known spin pitch of 5 mm.
+
+### 2. Central trajectory estimation
+
+The observed tip position p at insertion depth d is modelled as the sum of forward insertion and two rotating lateral displacement components:
+
+    p(d) = d u + d² cos(φ) a + d² sin(φ) b
+
+where u is the unknown central direction and a and b are unknown bending component vectors. The spin phase is calculated as φ = 2πd/5.
+
+Since the insertion depths and spin phases are known, this can be expressed as a linear least-squares problem AX = P. Each row of the design matrix A contains:
+
+    [d, d² cos(φ), d² sin(φ)]
+
+The rows of P contain the observed tip coordinates, and the rows of X contain the unknown vectors u, a and b.
+
+Solve the system using `np.linalg.lstsq()`. Normalize the first row of the solution to obtain the central unit direction u. The needle angle relative to the shaft's central axis is calculated as arccos(u_z).
+
+### 3. Lateral deflection estimation
+
+For each observed tip position p, calculate its projection onto the recovered central axis:
+
+    q = (p · u) u
+
+The lateral deflection is the magnitude of the perpendicular displacement:
+
+    δ = ‖p − q‖
+
+This gives the measured lateral deflection at each insertion depth.
+
+### 4. Quadratic coefficient estimation
+
+Fit the measured lateral deflections to the quadratic model δ = k d² using least squares through the origin:
+
+    k = Σ(d² δ) / Σ(d⁴)
+
+The recovered coefficient and individual deflections are then compared against the prescribed simulation parameters.
 
 ## Results and scope
 
@@ -36,8 +71,12 @@ Both transverse vectors are perpendicular to u, so the prescribed sideways displ
 | Quadratic coefficient | 0.001 /mm | 0.0010000000 /mm |
 | Lateral deflection at 50 mm | 2.5 mm | 2.50000000 mm |
 
-The largest absolute error across the 196 observations was 5 × 10⁻¹⁴ mm, which is floating-point rounding. The figure overlays all sweeps, which coincide after registration. A second simulation using 37° and 0.0007 /mm verified that the estimator responds to changes in both unknowns. The estimator assumes repeatable spin phase, measurable bending and a fixed bending direction at each spin phase. These tests quantify numerical recovery for the ideal simulation.
+The largest absolute deflection error across the 196 observations was 2.84 × 10⁻¹⁴ mm, which is consistent with floating-point rounding. The figure shows agreement between the recovered deflections and the prescribed quadratic curve across all insertion depths.
+
+A second simulation using 37° and 0.0007 /mm verified that the estimator responds to changes in both unknown parameters. An additional test using a straight needle with zero bending verified that the central angle can still be recovered when there is no lateral deflection.
+
+The estimator assumes a known spin pitch, repeatable initial spin phase, quadratic bending and sufficient independent observations across different spin phases. These tests demonstrate numerical recovery under the ideal, noise-free simulation. Performance under marker localization noise or other bending models has not been evaluated.
 
 ![Recovered deflection and prescribed curve](../results/deflection.png)
 
-Authors: Serhat Yaylacam, Elisa Goncalves
+Authors: Serhat Yaylacam, Elisa Goncalves, Akshay Kapal

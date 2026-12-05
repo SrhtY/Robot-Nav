@@ -12,22 +12,68 @@ OUT = Path(__file__).resolve().parent / "results"
 
 
 def simulate(angle, coefficient):
+    """Generate simulated MRI marker observations during needle insertion."""
+
     alpha = np.deg2rad(angle)
+
+    # Central insertion direction and perpendicular bending directions
     axis = np.array([0, -np.sin(alpha), np.cos(alpha)])
     side = np.array([1, 0, 0])
     other = np.cross(axis, side)
-    settings, observations = [], []
-    for translation, roll in [(0, 0), (10, 0), (10, 20), (10, -20)]:
-        c, s = np.cos(np.deg2rad(roll)), np.sin(np.deg2rad(roll))
-        rotation = np.array([[c,-s,0],[s,c,0],[0,0,1]])
-        for depth in np.arange(0, 60.01, PITCH / 4):
+
+    # Calibration motion sequence
+    configurations = [
+        (0, 0),
+        (10, 0),
+        (10, 20),
+        (10, -20)
+    ]
+
+    depths = np.arange(0, 60.01, PITCH / 4)
+
+    settings = []
+    observations = []
+
+    for translation, roll in configurations:
+
+        # Rotation of the robot about its central z-axis
+        theta = np.deg2rad(roll)
+        c = np.cos(theta)
+        s = np.sin(theta)
+
+        rotation = np.array([
+            [c, -s, 0],
+            [s,  c, 0],
+            [0,  0, 1]
+        ])
+
+        offset = np.array([0, 0, translation])
+
+        for depth in depths:
+
+            # Calculate needle spin and lateral deflection
             phase = 2 * np.pi * depth / PITCH
-            bend = coefficient * depth**2 * (np.cos(phase)*side + np.sin(phase)*other)
-            tip = depth * axis + bend
+            deflection = coefficient * depth**2
+
+            bend_direction = (
+                np.cos(phase) * side
+                + np.sin(phase) * other
+            )
+
+            # Needle tip position in robot coordinates
+            tip = depth * axis + deflection * bend_direction
+
+            # Combine the three fixed markers and the needle tip
             points = np.vstack((ROBOT_MARKERS, tip))
-            observations.append(points @ rotation.T + [0, 0, translation])
+
+            # Transform all four markers into MRI coordinates
+            mri_points = points @ rotation.T + offset
+
             settings.append((translation, roll, depth))
+            observations.append(mri_points)
+
     return np.array(settings), np.array(observations)
+
 
 
 def main():
@@ -68,4 +114,4 @@ def main():
 if __name__ == "__main__":
     main()
 
-# Authors: Serhat Yaylacam, Elisa Goncalves
+# Authors: Serhat Yaylacam, Elisa Goncalves, Akshay Kapal

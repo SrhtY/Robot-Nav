@@ -1,2 +1,2 @@
-Coverage: (12 - 6) / 2 = 3 mm maximum tip displacement.
-Authors: Serhat Yaylacam, Elisa Goncalves
+Maximum targeting error: 3 mm
+Authors: Serhat Yaylacam, Elisa Goncalves, Akshay Kapal

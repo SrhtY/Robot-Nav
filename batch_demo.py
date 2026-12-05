@@ -6,7 +6,7 @@ import sys
 from PIL import Image, ImageDraw, PngImagePlugin
 
 ROOT = Path(__file__).resolve().parent
-AUTHORS = "Serhat Yaylacam, Elisa Goncalves"
+AUTHORS = "Serhat Yaylacam, Elisa Goncalves, Akshay Kapal"
 CREDIT = f"Authors: {AUTHORS}"
 STRIP = 26  # Height in pixels of the credit strip added below each figure.
 

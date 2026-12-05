@@ -17,7 +17,7 @@ The default demo is a seven-stage terminal walkthrough. Press Enter to advance o
 
 To regenerate results without prompts or windows, use `python demo_flow.py --batch`. To regenerate one stage, use a command such as `python demo_flow.py --stage localization`. Run `python demo_flow.py --help` for all stage names.
 
-Run the test suite with `python -m pytest`. It covers registration, kinematics, needle calibration, and marker localization on synthetic profiles and on the four supplied scans.
+Run the test suite with `python -m pytest`. It covers registration, kinematics, needle calibration, targeting error analysis, and marker localization on synthetic profiles and on the four supplied scans.
 
 The report is built from the write-ups in [docs](docs/). After editing them or regenerating results, rebuild it with `python build_report.py`.
 
@@ -35,4 +35,4 @@ The report is built from the write-ups in [docs](docs/). After editing them or r
 
 The [full assignment report](FINAL_REPORT.pdf) contains all seven derivations and results. Its [first page](docs/0_overview.md) maps each assignment section to the stage that answers it.
 
-Authors: Serhat Yaylacam, Elisa Goncalves
+Authors: Serhat Yaylacam, Elisa Goncalves, Akshay Kapal
